@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar películas"
+      [debounce]="500"
+      (ionInput)="onSearch($event)"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loading) {
+    <div class="center"><ion-spinner></ion-spinner></div>
+  } @else if (searched && movies.length === 0) {
+    <p class="center muted">No se encontraron resultados para "{{ query }}".</p>
+  } @else if (!searched) {
+    <p class="center muted">Escribe el nombre de una película para buscarla.</p>
+  }
+
+  <div class="grid">
+    @for (movie of movies; track movie.id) {
+      <app-movie-card [movie]="movie"></app-movie-card>
+    }
+  </div>
+</ion-content>

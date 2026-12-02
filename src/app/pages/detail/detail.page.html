@@ -1,0 +1,77 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home" text="Atrás"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ movie?.title }}</ion-title>
+    @if (movie) {
+      <ion-buttons slot="end">
+        <ion-button (click)="toggleFavorite()" aria-label="Favorito">
+          <ion-icon slot="icon-only" [name]="(isFavorite$ | async) ? 'heart' : 'heart-outline'" color="danger"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+    }
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (loading) {
+    <div class="center"><ion-spinner></ion-spinner></div>
+  }
+
+  @if (error) {
+    <p class="center muted">No se pudo cargar la película.</p>
+  }
+
+  @if (movie) {
+    <div class="hero" [style.background-image]="'url(' + backdrop + ')'">
+      <div class="shade"></div>
+    </div>
+
+    <div class="layout">
+      <img class="poster" [src]="poster" [alt]="movie.title" />
+
+      <div class="info">
+        <h1>{{ movie.title }}</h1>
+        @if (movie.tagline) {
+          <p class="tagline">{{ movie.tagline }}</p>
+        }
+
+        <p class="meta">
+          <span class="score"><ion-icon name="star"></ion-icon> {{ movie.vote_average | number: '1.1-1' }}</span>
+          @if (movie.release_date) { <span>{{ movie.release_date | date: 'yyyy' }}</span> }
+          @if (movie.runtime) { <span>{{ movie.runtime }} min</span> }
+        </p>
+
+        <div class="genres">
+          @for (g of movie.genres; track g.id) {
+            <ion-chip>{{ g.name }}</ion-chip>
+          }
+        </div>
+
+        @if (trailerUrl) {
+          <ion-button [href]="trailerUrl" target="_blank" rel="noopener" size="small">
+            <ion-icon slot="start" name="play-circle"></ion-icon>
+            Ver tráiler
+          </ion-button>
+        }
+
+        <h3>Sinopsis</h3>
+        <p class="overview">{{ movie.overview || 'Sin sinopsis disponible.' }}</p>
+      </div>
+    </div>
+
+    @if (cast.length) {
+      <h3 class="cast-title">Reparto</h3>
+      <div class="cast">
+        @for (actor of cast; track actor.id) {
+          <div class="actor">
+            <img [src]="profile(actor.profile_path)" [alt]="actor.name" loading="lazy" />
+            <strong>{{ actor.name }}</strong>
+            <span>{{ actor.character }}</span>
+          </div>
+        }
+      </div>
+    }
+  }
+</ion-content>

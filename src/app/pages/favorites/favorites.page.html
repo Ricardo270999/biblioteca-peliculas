@@ -1,0 +1,18 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Mis favoritas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  @if (favorites$ | async; as list) {
+    @if (list.length === 0) {
+      <p class="empty">Aún no tienes favoritas. Abre una película y toca el corazón para guardarla.</p>
+    }
+    <div class="grid">
+      @for (movie of list; track movie.id) {
+        <app-movie-card [movie]="movie"></app-movie-card>
+      }
+    </div>
+  }
+</ion-content>

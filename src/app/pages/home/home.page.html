@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Biblioteca de Películas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="load($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (error) {
+    <ion-card color="warning">
+      <ion-card-content>
+        No se pudieron cargar las películas. Revisa tu conexión y tu API key de TMDB
+        (<code>src/environments/environment.ts</code>). Desliza hacia abajo para reintentar.
+      </ion-card-content>
+    </ion-card>
+  }
+
+  @for (section of sections; track section.title) {
+    <app-movie-row
+      [title]="section.title"
+      [movies]="section.movies"
+      [loading]="section.loading"
+    ></app-movie-row>
+  }
+</ion-content>

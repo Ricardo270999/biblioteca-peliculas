@@ -1,0 +1,24 @@
+.center {
+  display: flex;
+  justify-content: center;
+  margin: 32px 16px;
+  text-align: center;
+}
+
+.muted {
+  color: var(--ion-color-medium);
+}
+
+/* Cuadrícula adaptable: más columnas en horizontal / pantallas anchas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 16px 12px;
+  padding: 16px;
+}
+
+@media (min-width: 768px), (orientation: landscape) {
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+}

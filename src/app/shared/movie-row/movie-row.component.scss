@@ -1,0 +1,61 @@
+section {
+  margin: 20px 0 8px;
+}
+
+h2 {
+  margin: 0 16px 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Desplazamiento horizontal con "snap" */
+.scroller {
+  display: flex;
+  gap: 12px;
+  padding: 0 16px 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.item {
+  flex: 0 0 130px;
+  scroll-snap-align: start;
+}
+
+.skeleton {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  margin: 0;
+}
+
+/* Pantallas anchas: tarjetas más grandes */
+@media (min-width: 768px) {
+  .item {
+    flex-basis: 170px;
+  }
+}
+
+/* Celular en modo horizontal (poca altura): tarjetas compactas para ver varias filas */
+@media (orientation: landscape) and (max-height: 500px) {
+  .item {
+    flex-basis: 110px;
+  }
+
+  section {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .item {
+    flex-basis: 200px;
+  }
+}

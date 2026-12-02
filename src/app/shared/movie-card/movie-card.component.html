@@ -1,0 +1,8 @@
+<button class="card" type="button" (click)="open()" [attr.aria-label]="movie.title">
+  <img [src]="poster" [alt]="movie.title" loading="lazy" />
+  <span class="rating">
+    <ion-icon name="star"></ion-icon> {{ movie.vote_average | number: '1.1-1' }}
+  </span>
+  <span class="title">{{ movie.title }}</span>
+  <span class="year">{{ year }}</span>
+</button>
