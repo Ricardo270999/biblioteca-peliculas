@@ -99,4 +99,4 @@ La guía para publicarla en internet está en [`docs/PUBLICAR.md`](docs/PUBLICAR
 - Datos e imágenes de películas: [The Movie Database (TMDB)](https://www.themoviedb.org/). *Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.*
 - Componentes de interfaz: [Ionic Framework](https://ionicframework.com/) e iconos de [Ionicons](https://ionic.io/ionicons).
 - Proyecto académico del curso *Legacy – Ionic 6: Crear aplicaciones iOS, Android con Angular*.
-- Autor: **TU NOMBRE**
+- Autor: Ricardo Arturo Marrufo Polanco
